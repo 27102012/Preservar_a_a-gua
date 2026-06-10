@@ -1,0 +1,183 @@
+/* styles.css */
+
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #ffd1ff, #a1c4fd, #c2e9fb);
+  background-size: 600% 600%;
+  animation: gradientBackground 20s ease infinite;
+  overflow-x: hidden;
+  position: relative;
+  color: #fff;
+}
+
+/* Fundo animado com cores vibrantes */
+@keyframes gradientBackground {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Corações animados em background */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('https://i.imgur.com/6D3Nw7K.png'), url('https://i.imgur.com/6D3Nw7K.png'), url('https://i.imgur.com/6D3Nw7K.png');
+  background-repeat: repeat;
+  background-size: 50px 50px;
+  opacity: 0.1;
+  animation: moveHearts 30s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveHearts {
+  0% { background-position: 0 0, 50px 50px, 100px 0; }
+  100% { background-position: 100px 0, 150px 50px, 200px 0; }
+}
+
+/* Cabeçalho com efeito de aura */
+header {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Título com brilho */
+header h1 {
+  font-size: 2.5em;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff66cc, 0 0 30px #ff66cc, 0 0 40px #ff66cc;
+  animation: pulse 2s infinite alternate;
+}
+
+/* Seções */
+#slide-explicativo, #quiz-area {
+  width: 90%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+/* Títulos e textos */
+h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 15px;
+  color: #fff;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff66cc, 0 0 30px #ff66cc;
+}
+
+#slide-explicativo p {
+  font-size: 1.2em;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+}
+
+/* Botões */
+button {
+  padding: 15px 30px;
+  font-size: 1.4em;
+  margin: 15px auto;
+  display: block;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background: linear-gradient(45deg, #ff6ec4, #7873f5, #00f2fe);
+  background-size: 600% 600%;
+  animation: gradientButton 3s ease infinite;
+  color: #fff;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #fff, inset 0 0 20px #fff;
+}
+
+/* Botão continuar no slide */
+#botao-continuar {
+  background: linear-gradient(45deg, #f7971e, #ffd200);
+  color: #fff;
+}
+
+/* Próximos botões */
+#proxima, #recomecar {
+  display: none;
+  background: linear-gradient(45deg, #43cea2, #185a9d);
+  color: #fff;
+  font-size: 1.4em;
+  font-weight: bold;
+  padding: 15px 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px #fff, inset 0 0 10px #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#recomecar {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+}
+
+#proxima:hover, #recomecar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #fff, inset 0 0 20px #fff;
+}
+
+/* Respostas */
+button.answer-btn {
+  padding: 12px 25px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin: 10px auto;
+}
+
+button.correct {
+  background: linear-gradient(45deg, #00f2fe, #4facfe);
+  box-shadow: 0 0 20px #00f2fe, inset 0 0 10px #fff;
+  animation: pulseColor 1.5s infinite alternate;
+}
+
+button.incorrect {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  box-shadow: 0 0 20px #ff416c, inset 0 0 10px #fff;
+  animation: pulseColor 1.5s infinite alternate;
+}
+
+/* Animações */
+@keyframes pulseColor {
+  0% { box-shadow: 0 0 20px currentColor, inset 0 0 10px currentColor; }
+  100% { box-shadow: 0 0 40px currentColor, inset 0 0 20px currentColor; }
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 10px #fff, 0 0 20px #ff66cc, 0 0 30px #ff66cc; }
+  100% { text-shadow: 0 0 20px #fff, 0 0 40px #ff66cc, 0 0 50px #ff66cc; }
+}
